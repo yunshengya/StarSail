@@ -1,0 +1,45 @@
+{
+  "taskId": "check_expired_bread",
+  "title": "检查过期面包",
+  "totalItemsToProcess": 10,
+  "steps": [
+    {
+      "step_id": 1,
+      "type": "action",
+      "instruction": "走到写着“面包”的货架（有很多面包的地方）",
+      "helpMessage": "面包货架在收银台的左边",
+      "icon": "MapPin"
+    },
+    {
+      "step_id": 2,
+      "type": "action",
+      "instruction": "拿起最外面的一个面包",
+      "helpMessage": "如果拿不到，可以请旁边的人帮忙",
+      "icon": "BoxSelect"
+    },
+    {
+      "step_id": 3,
+      "type": "action",
+      "instruction": "找到包装背面的生产日期",
+      "helpMessage": "如果看不清日期，可以把面包翻过来再看一遍",
+      "icon": "Eye"
+    },
+    {
+      "step_id": 4,
+      "type": "decision",
+      "instruction": "看日期是否超过今天（{today}）",
+      "helpMessage": "慢慢看，不着急",
+      "icon": "CalendarDays",
+      "validation": {
+        "correct": {
+          "desc": "没过期",
+          "action": "放回原位"
+        },
+        "error": {
+          "desc": "过期了",
+          "action": "放进红筐"
+        }
+      }
+    }
+  ]
+}
